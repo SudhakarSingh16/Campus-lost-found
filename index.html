@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found Portal - Find Your Belongings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar sticky-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-magnifying-glass"></i>
+                <span>Campus Lost & Found</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#lost-section" class="nav-link">Lost Items</a>
+                <a href="#found-section" class="nav-link">Found Items</a>
+                <a href="#post-item" class="nav-link">Post Item</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button id="dark-mode-toggle" class="dark-mode-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text fade-in-up">
+                <h1>Lost Something on Campus?</h1>
+                <p>Find your belongings faster through the student community.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('post-item')">
+                        <i class="fas fa-plus"></i> Report Lost Item
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('found-section')">
+                        <i class="fas fa-search"></i> Browse Found Items
+                    </button>
+                </div>
+            </div>
+            <div class="hero-illustration">
+                <div class="illustration-placeholder">
+                    <i class="fas fa-inbox"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEARCH & FILTER SECTION ===== -->
+    <section class="search-filter-section">
+        <div class="container">
+            <h2>Find Items</h2>
+            <div class="search-box-wrapper">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search by item name, location, or student ID..."
+                        class="search-input"
+                    >
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="ID Card">ID Card</option>
+                        <option value="Wallet">Wallet</option>
+                        <option value="Keys">Keys</option>
+                        <option value="Charger">Charger</option>
+                        <option value="Books">Books</option>
+                        <option value="Earbuds">Earbuds</option>
+                        <option value="Bottle">Bottle</option>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Phone">Phone</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="Lost">Lost</option>
+                        <option value="Found">Found</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="typeFilter">Type</label>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="lost">Lost Items</option>
+                        <option value="found">Found Items</option>
+                    </select>
+                </div>
+                <button class="btn btn-reset" onclick="resetFilters()">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LOST ITEMS SECTION ===== -->
+    <section id="lost-section" class="items-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-frown"></i> Lost Items</h2>
+                <p>Help students find their missing belongings</p>
+            </div>
+            <div id="lost-items-container" class="items-grid">
+                <!-- Items will be rendered here -->
+            </div>
+            <div id="no-lost-items" class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Lost Items</h3>
+                <p>No lost items reported yet. Check back soon!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOUND ITEMS SECTION ===== -->
+    <section id="found-section" class="items-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-smile"></i> Found Items</h2>
+                <p>Browse items that have been found and need to be returned</p>
+            </div>
+            <div id="found-items-container" class="items-grid">
+                <!-- Items will be rendered here -->
+            </div>
+            <div id="no-found-items" class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Found Items</h3>
+                <p>No found items yet. Check back later!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== POST ITEM FORM SECTION ===== -->
+    <section id="post-item" class="post-form-section">
+        <div class="container">
+            <div class="form-wrapper">
+                <div class="form-header">
+                    <h2>Report Lost or Found Item</h2>
+                    <p>Help the community by reporting items</p>
+                </div>
+
+                <form id="postItemForm" class="post-form">
+                    <!-- Personal Information -->
+                    <fieldset class="form-fieldset">
+                        <legend>Your Information</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" required placeholder="Enter your full name">
+                                <span class="form-error" id="fullNameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentId">Student ID *</label>
+                                <input type="text" id="studentId" required placeholder="Enter your student ID">
+                                <span class="form-error" id="studentIdError"></span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required placeholder="Enter your email">
+                                <span class="form-error" id="emailError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required placeholder="Enter your phone number">
+                                <span class="form-error" id="phoneError"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Item Information -->
+                    <fieldset class="form-fieldset">
+                        <legend>Item Details</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="itemName">Item Name *</label>
+                                <input type="text" id="itemName" required placeholder="e.g., Black Wallet">
+                                <span class="form-error" id="itemNameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <select id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="ID Card">ID Card</option>
+                                    <option value="Wallet">Wallet</option>
+                                    <option value="Keys">Keys</option>
+                                    <option value="Charger">Charger</option>
+                                    <option value="Books">Books</option>
+                                    <option value="Earbuds">Earbuds</option>
+                                    <option value="Bottle">Bottle</option>
+                                    <option value="Laptop">Laptop</option>
+                                    <option value="Phone">Phone</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                                <span class="form-error" id="categoryError"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description *</label>
+                            <textarea id="description" required rows="4" placeholder="Describe the item in detail..."></textarea>
+                            <span class="form-error" id="descriptionError"></span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Date Lost/Found *</label>
+                                <input type="date" id="date" required>
+                                <span class="form-error" id="dateError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location *</label>
+                                <select id="location" required>
+                                    <option value="">Select Location</option>
+                                    <option value="Library">Library</option>
+                                    <option value="Canteen">Canteen</option>
+                                    <option value="Hostel">Hostel</option>
+                                    <option value="Lab">Lab</option>
+                                    <option value="Classroom">Classroom</option>
+                                    <option value="Ground">Ground</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="form-error" id="locationError"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Image Upload -->
+                    <fieldset class="form-fieldset">
+                        <legend>Item Image</legend>
+                        <div class="image-upload-box">
+                            <input type="file" id="itemImage" accept="image/*" class="image-input">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <span>PNG, JPG, GIF up to 5MB</span>
+                            </div>
+                        </div>
+                        <div id="imagePreview" class="image-preview"></div>
+                        <span class="form-error" id="imageError"></span>
+                    </fieldset>
+
+                    <!-- Item Type -->
+                    <fieldset class="form-fieldset">
+                        <legend>Item Type</legend>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="itemType" value="lost" required checked>
+                                <span class="radio-custom"></span>
+                                <span>Lost Item</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="itemType" value="found">
+                                <span class="radio-custom"></span>
+                                <span>Found Item</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-paper-plane"></i> Submit Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MY POSTS SECTION ===== -->
+    <section id="my-posts-section" class="posts-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-list"></i> My Posts</h2>
+                <p>Manage your reported items</p>
+            </div>
+            <div id="myPostsContainer" class="items-grid">
+                <!-- My posts will be rendered here -->
+            </div>
+            <div id="no-my-posts" class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Posts Yet</h3>
+                <p>You haven't posted any items yet. <a href="#post-item">Post one now!</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ADMIN DASHBOARD ===== -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Admin Dashboard</h2>
+                <p>Manage all items and approvals</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalPosts">0</h3>
+                        <p>Total Posts</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-frown"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="lostCount">0</h3>
+                        <p>Lost Items</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="foundCount">0</h3>
+                        <p>Found Items</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="returnedCount">0</h3>
+                        <p>Returned Items</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending Approval</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Table -->
+            <div class="admin-table-wrapper">
+                <div class="table-controls">
+                    <input type="text" id="adminSearch" placeholder="Search items..." class="search-input">
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Item Name</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Posted By</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <!-- Table rows will be rendered here -->
+                    </tbody>
+                </table>
+                <div id="no-items-admin" class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No Items</h3>
+                    <p>No items to manage yet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-envelope"></i> Contact & Support</h2>
+                <p>Get in touch with us</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <!-- Contact Cards -->
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Support</h3>
+                        <p>support@campuslostfound.edu</p>
+                        <p class="small-text">Response within 24 hours</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Phone</h3>
+                        <p>+1 (555) 123-4567</p>
+                        <p class="small-text">Monday - Friday, 9 AM - 5 PM</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Campus Office</h3>
+                        <p>Student Affairs Building, Room 204</p>
+                        <p class="small-text">Visit us during office hours</p>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="faq-section">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>How long are items kept in the lost and found?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Items are typically kept for 30 days. After that, they are donated or discarded. Please claim your items as soon as possible.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>How do I claim a found item?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Click the "Claim Item" button on any found item listing and provide details to prove ownership. The item owner will verify your claim.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>Can I report an item as lost retroactively?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Yes! You can report items lost in the past. Just provide the date you lost it and a detailed description to help others locate it.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>Is my personal information safe?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Yes! Your personal information is only used to contact you about lost or found items. We never share your data with third parties.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Campus Lost & Found</h4>
+                    <p>A community-driven platform helping students reunite with their lost belongings on campus.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#lost-section">Lost Items</a></li>
+                        <li><a href="#found-section">Found Items</a></li>
+                        <li><a href="#post-item">Post Item</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#contact">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Campus Lost & Found Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Claim Request Modal -->
+    <div id="claimModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Claim Item</h2>
+                <button class="modal-close" onclick="closeModal('claimModal')">&times;</button>
+            </div>
+            <form id="claimForm" class="modal-form">
+                <input type="hidden" id="claimItemId">
+                <div class="form-group">
+                    <label for="claimName">Your Name *</label>
+                    <input type="text" id="claimName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="claimStudentId">Student ID *</label>
+                    <input type="text" id="claimStudentId" required placeholder="Enter your student ID">
+                </div>
+                <div class="form-group">
+                    <label for="claimProof">Proof Description *</label>
+                    <textarea id="claimProof" required rows="4" placeholder="Describe details that prove this is your item..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="claimContact">Contact Number *</label>
+                    <input type="tel" id="claimContact" required placeholder="Enter your contact number">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Submit Claim</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Contact Item Owner</h2>
+                <button class="modal-close" onclick="closeModal('contactModal')">&times;</button>
+            </div>
+            <form id="contactForm" class="modal-form">
+                <input type="hidden" id="contactItemId">
+                <div id="contactDetails"></div>
+                <div class="form-group">
+                    <label for="contactName">Your Name *</label>
+                    <input type="text" id="contactName" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Your Email *</label>
+                    <input type="email" id="contactEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Message *</label>
+                    <textarea id="contactMessage" required rows="4" placeholder="Write your message..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Item Details Modal -->
+    <div id="itemDetailsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Item Details</h2>
+                <button class="modal-close" onclick="closeModal('itemDetailsModal')">&times;</button>
+            </div>
+            <div id="itemDetailsContent" class="modal-body">
+                <!-- Item details will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
